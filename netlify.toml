@@ -82,3 +82,17 @@ publishOrigin = "default"
   [headers.values]
     Cache-Control = "public, max-age=3600"
 
+
+# Clean URLs (28 Dec 2026): Ads and internal links use /quote and /plans.
+# force = true because quote.html / plans.html files exist on disk.
+[[redirects]]
+  from = "/quote.html"
+  to = "/quote"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plans.html"
+  to = "/plans"
+  status = 301
+  force = true

@@ -1,5 +1,4 @@
 plugins = []
-redirects = []
 
 [functions]
   directory = "netlify/functions"

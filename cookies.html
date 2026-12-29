@@ -184,13 +184,21 @@
     <section class="wl-section">
       <div class="wl-inner" style="max-width:820px;">
 
-        <p><em>Last updated: 28 December 2026</em></p>
+        <p><em>Last updated: 29 December 2026</em></p>
         <h2>What cookies are</h2>
         <p>Cookies are small text files stored on your device when you visit a website. We use them to make this site work and, only with your consent, to understand how the site is used and measure our advertising.</p>
         <h2>Essential cookies and storage</h2>
         <p>These are needed for the site to function and do not require consent. They include remembering your cookie choice itself, which we store in your browser&rsquo;s local storage so we do not ask you on every visit.</p>
         <h2>Analytics and advertising cookies (consent required)</h2>
         <p>If you click &ldquo;Accept&rdquo; on our cookie banner, we load Google Analytics 4 and Google Ads conversion tracking. These set cookies that help us count visits, see which pages are useful, measure phone-call and quote-form conversions from our ads, and (for ad visitors) may swap the phone number shown on the site for a Google forwarding number so calls from ads can be measured. If you click &ldquo;Reject&rdquo;, none of this tracking is loaded.</p>
+        <h2>Cookieless visitor counting (statistical purposes)</h2>
+        <p>Whether or not you accept cookies, we count visits in aggregate &mdash; page views, daily visitor totals and which website referred you &mdash; solely to understand and improve this site. This uses no cookies and stores nothing on your device. To avoid counting the same visitor twice in one day, your IP address and browser details are hashed with a random salt that changes daily and is then deleted; the address and details themselves are never stored, and visitors cannot be identified or tracked across days. If you click &ldquo;Reject&rdquo;, Google Analytics and Google Ads tracking still do not run.</p>
+        <p><button type="button" id="wlg-visitor-optout" style="background:#0a3d62;color:#fff;border:0;border-radius:6px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer">Opt out of visitor counting</button> <span id="wlg-visitor-optout-status"></span></p>
+        <script>
+        (function(){var b=document.getElementById('wlg-visitor-optout'),s=document.getElementById('wlg-visitor-optout-status');
+        function show(){try{s.textContent=localStorage.getItem('wlg_visitor_optout')==='1'?'You are opted out on this browser.':'';}catch(e){}}
+        b.addEventListener('click',function(){try{localStorage.setItem('wlg_visitor_optout','1');}catch(e){} show();});show();})();
+        </script>
         <h2>How to control cookies</h2>
         <ul>
           <li>Use the Accept / Reject buttons on our cookie banner. To change your mind, clear this site&rsquo;s data in your browser settings and the banner will appear again on your next visit.</li>

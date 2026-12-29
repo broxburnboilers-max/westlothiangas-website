@@ -76,3 +76,23 @@
     load();
   }, true);
 })();
+
+/* Cookieless aggregate visitor counting (statistical purposes only).
+   No cookies/storage, no personal data sent: just the page path and the
+   referring site's hostname. Respects Do Not Track / Global Privacy
+   Control and the opt-out on the Cookies policy page. GA4/Ads above
+   remain consent-gated and are unaffected. */
+(function () {
+  try {
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    if (localStorage.getItem('wlg_visitor_optout') === '1') return;
+    var ref = '';
+    try { if (document.referrer) ref = new URL(document.referrer).hostname; } catch (e) {}
+    var payload = JSON.stringify({ path: location.pathname, referrerHost: ref });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/.netlify/functions/visitor-count', new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch('/.netlify/functions/visitor-count', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
+    }
+  } catch (e) { /* never break the page */ }
+})();
